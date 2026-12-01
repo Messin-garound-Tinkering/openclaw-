@@ -1,0 +1,18 @@
+{
+  "id":"openclaw-memory-fragment",
+  "name":"OpenClaw Memory Fragment",
+  "description":"Private, session-scoped episodic archives after native session rollover.",
+  "version":"0.2.0",
+  "skills":["./skills"],
+  "contracts":{"conversationAccess":["read"],"tools":["search_episodic_memory","load_session_transcript"]},
+  "toolMetadata":{"search_episodic_memory":{"optional":true},"load_session_transcript":{"optional":true}},
+  "configSchema":{
+    "type":"object","additionalProperties":false,
+    "properties":{
+      "allowedSessionKeys":{"type":"array","uniqueItems":true,"maxItems":64,"items":{"type":"string","pattern":"^agent:[a-z0-9_-]+:[a-z0-9_:@.+/-]+$","maxLength":256}},
+      "minMessagesToArchive":{"type":"integer","minimum":1,"maximum":50,"default":2},
+      "recentSummariesInPrompt":{"type":"integer","minimum":0,"maximum":3,"default":3},
+      "maxRetrievedSessions":{"type":"integer","minimum":1,"maximum":10,"default":3}
+    }
+  }
+}

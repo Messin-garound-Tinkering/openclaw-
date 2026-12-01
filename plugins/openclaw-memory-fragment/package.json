@@ -1,0 +1,12 @@
+{
+  "name":"openclaw-memory-fragment",
+  "version":"0.2.0",
+  "description":"Scoped local episodic archive for native OpenClaw session rollover",
+  "type":"module",
+  "license":"MIT",
+  "engines":{"node":">=24.16.0 <25 || >=26.1.0"},
+  "files":["dist","openclaw.plugin.json","skills","scripts/export-jsonl.mjs","README.md"],
+  "openclaw":{"extensions":["./dist/index.js"],"compat":{"minGatewayVersion":"2026.11.10"}},
+  "scripts":{"build":"node scripts/sdk-link.mjs && tsc -p tsconfig.json","typecheck":"node scripts/sdk-link.mjs && tsc --noEmit -p tsconfig.json","test":"npm run build && node --test tests/*.test.mjs"},
+  "devDependencies":{"@types/node":"24.19.4","typescript":"5.9.3"}
+}

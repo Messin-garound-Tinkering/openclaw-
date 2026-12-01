@@ -1,0 +1,29 @@
+{
+  "session": {
+    "dmScope": "per-account-channel-peer",
+    "resetByType": { "direct": { "mode": "idle", "idleMinutes": 60 } }
+  },
+  "plugins": {
+    "entries": {
+      "openclaw-memory-fragment": {
+        "enabled": true,
+        "hooks": { "allowConversationAccess": true },
+        "config": {
+          "allowedSessionKeys": ["<REPLACE_WITH_EXACT_PRIVATE_SESSION_KEY>"],
+          "recentSummariesInPrompt": 3,
+          "maxRetrievedSessions": 3,
+          "minMessagesToArchive": 2
+        }
+      }
+    }
+  },
+  "tools": {
+    "alsoAllow": ["search_episodic_memory", "load_session_transcript"],
+    "toolSearch": {
+      "exclude": [
+        { "source": "openclaw", "name": "search_episodic_memory" },
+        { "source": "openclaw", "name": "load_session_transcript" }
+      ]
+    }
+  }
+}
